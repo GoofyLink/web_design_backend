@@ -1,13 +1,17 @@
 package transport
 
+// 本文件负责：HTTP 输入边界、跨域和路由文档一致性测试。
+
 import (
-	"looklook/app/design/internal/config"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"looklook/app/design/internal/config"
 )
 
+// TestOriginAndBodyBoundaries 验证 Origin 白名单、预检、严格 JSON 解析，以及路由唯一性和 OpenAPI 覆盖。
 func TestOriginAndBodyBoundaries(t *testing.T) {
 	a := New(config.Config{AllowedOrigins: []string{"http://localhost:5173"}}, nil, nil)
 	h := a.Handler()

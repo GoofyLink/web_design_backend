@@ -1,14 +1,19 @@
 package identity
 
+// 本文件负责：无效访问令牌的认证边界测试。
+
 import (
 	"context"
-	"github.com/golang-jwt/jwt/v4"
-	"looklook/app/design/internal/platform"
 	"strings"
 	"testing"
 	"time"
+
+	"github.com/golang-jwt/jwt/v4"
+
+	"looklook/app/design/internal/platform"
 )
 
+// TestRejectInvalidTokenBeforeDatabase 验证无效令牌在访问数据库之前即被拒绝。
 func TestRejectInvalidTokenBeforeDatabase(t *testing.T) {
 	secret := []byte(strings.Repeat("s", 32))
 	service := &Service{Secret: secret}

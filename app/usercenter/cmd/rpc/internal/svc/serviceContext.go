@@ -5,11 +5,11 @@
 package svc
 
 import (
-	"looklook/app/usercenter/cmd/rpc/internal/config"
-	"looklook/app/usercenter/model"
-
 	"github.com/zeromicro/go-zero/core/stores/redis"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
+
+	"looklook/app/usercenter/cmd/rpc/internal/config"
+	"looklook/app/usercenter/model"
 )
 
 // ServiceContext 保存进程级依赖；多个请求共享客户端，但各自持有请求上下文。
@@ -28,7 +28,6 @@ type ServiceContext struct {
 // @param c config.Config "已加载的配置。"
 // @return result *ServiceContext "初始化后的依赖对象或逻辑对象。"
 func NewServiceContext(c config.Config) *ServiceContext {
-
 	// TODO DB.DataSource 决定连接哪个 MySQL 库；两个 Model 复用同一个连接对象。
 	sqlConn := sqlx.NewMysql(c.DB.DataSource)
 

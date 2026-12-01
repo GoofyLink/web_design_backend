@@ -3,14 +3,14 @@ package logic
 import (
 	"context"
 
+	"github.com/jinzhu/copier"
+	"github.com/pkg/errors"
+	"github.com/zeromicro/go-zero/core/logx"
+
 	"looklook/app/travel/cmd/rpc/internal/svc"
 	"looklook/app/travel/cmd/rpc/pb"
 	"looklook/app/travel/model"
 	"looklook/pkg/xerr"
-
-	"github.com/jinzhu/copier"
-	"github.com/pkg/errors"
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type HomestayDetailLogic struct {
@@ -29,7 +29,6 @@ func NewHomestayDetailLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ho
 
 // HomestayDetail homestay detail .
 func (l *HomestayDetailLogic) HomestayDetail(in *pb.HomestayDetailReq) (*pb.HomestayDetailResp, error) {
-
 	homestay, err := l.svcCtx.HomestayModel.FindOne(l.ctx, in.Id)
 	if err != nil && err != model.ErrNotFound {
 		return nil, errors.Wrapf(xerr.NewErrCode(xerr.DB_ERROR), " HomestayDetail db err , id : %d ", in.Id)
@@ -43,5 +42,4 @@ func (l *HomestayDetailLogic) HomestayDetail(in *pb.HomestayDetailReq) (*pb.Home
 	return &pb.HomestayDetailResp{
 		Homestay: &pbHomestay,
 	}, nil
-
 }

@@ -1,13 +1,17 @@
 package transport
 
+// 本文件负责：静态页面托管与 API 路由隔离测试。
+
 import (
-	"looklook/app/design/internal/config"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"testing"
+
+	"looklook/app/design/internal/config"
 )
 
+// TestStaticHostingDoesNotCaptureAPI 验证前后台静态入口、SPA 回退及不存在的 API 不被页面接管。
 func TestStaticHostingDoesNotCaptureAPI(t *testing.T) {
 	site := t.TempDir()
 	admin := t.TempDir()

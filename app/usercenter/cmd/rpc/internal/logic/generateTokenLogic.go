@@ -6,15 +6,15 @@ package logic
 
 import (
 	"context"
-	"github.com/pkg/errors"
-	"looklook/pkg/ctxdata"
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
+	"github.com/pkg/errors"
+	"github.com/zeromicro/go-zero/core/logx"
+
 	"looklook/app/usercenter/cmd/rpc/internal/svc"
 	"looklook/app/usercenter/cmd/rpc/pb"
-
-	"github.com/zeromicro/go-zero/core/logx"
+	"looklook/pkg/ctxdata"
 )
 
 // GenerateTokenLogic 保存当前请求上下文、共享依赖和日志能力。
@@ -75,7 +75,6 @@ func (l *GenerateTokenLogic) GenerateToken(in *pb.GenerateTokenReq) (*pb.Generat
 // @return token string "签名后的 JWT 字符串。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *GenerateTokenLogic) getJwtToken(secretKey string, iat, seconds, userId int64) (string, error) {
-
 	// TODO JWT 声明会编码到令牌中，并非加密；不要把密码等秘密放入声明。
 	claims := make(jwt.MapClaims)
 	claims["exp"] = iat + seconds

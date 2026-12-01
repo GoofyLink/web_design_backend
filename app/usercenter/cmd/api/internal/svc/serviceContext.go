@@ -5,11 +5,11 @@
 package svc
 
 import (
-	"looklook/app/usercenter/cmd/api/internal/config"
-	"looklook/app/usercenter/cmd/rpc/usercenter"
-
 	"github.com/zeromicro/go-zero/rest"
 	"github.com/zeromicro/go-zero/zrpc"
+
+	"looklook/app/usercenter/cmd/api/internal/config"
+	"looklook/app/usercenter/cmd/rpc/usercenter"
 )
 
 // ServiceContext 保存进程级依赖；多个请求共享客户端，但各自持有请求上下文。
@@ -27,7 +27,6 @@ type ServiceContext struct {
 // @param c config.Config "已加载的配置。"
 // @return result *ServiceContext "初始化后的依赖对象或逻辑对象。"
 func NewServiceContext(c config.Config) *ServiceContext {
-
 	// TODO 按 UsercenterRpcConf 创建连接封装； NewUsercenter 暴露 Register 、 Login 等方法。
 	// TODO NonBlock 为 true 时，创建成功并不证明 RPC 此刻可达。
 	return &ServiceContext{

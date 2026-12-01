@@ -7,13 +7,13 @@ package user
 import (
 	"context"
 
+	"github.com/jinzhu/copier"
+	"github.com/zeromicro/go-zero/core/logx"
+
 	"looklook/app/usercenter/cmd/api/internal/svc"
 	"looklook/app/usercenter/cmd/api/internal/types"
 	"looklook/app/usercenter/cmd/rpc/usercenter"
 	"looklook/pkg/ctxdata"
-
-	"github.com/jinzhu/copier"
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 // DetailLogic 保存当前请求上下文、共享依赖和日志能力。
@@ -46,7 +46,6 @@ func NewDetailLogic(ctx context.Context, svcCtx *svc.ServiceContext) DetailLogic
 // @return resp *types.UserInfoResp "成功结果；业务失败时通常为 nil 。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *DetailLogic) Detail(req types.UserInfoReq) (*types.UserInfoResp, error) {
-
 	// TODO 详情路由先由 rest.WithJwt 验证令牌，再从上下文读取 jwtUserId 。
 	// TODO 这里没有读取客户端传入的用户编号； UserInfoReq 是空请求类型。
 	userId := ctxdata.GetUidFromCtx(l.ctx)

@@ -1,20 +1,24 @@
 package transport
 
+// 本文件负责：导出、收藏、文件夹、历史和运营专题集成测试。
+
 import (
 	"bytes"
 	"context"
 	"encoding/json"
 	"image"
 	"image/png"
+	"strings"
+	"testing"
+	"time"
+
 	"looklook/app/design/internal/modules/canvas"
 	"looklook/app/design/internal/modules/catalog"
 	"looklook/app/design/internal/modules/operation"
 	"looklook/app/design/internal/modules/workspace"
-	"strings"
-	"testing"
-	"time"
 )
 
+// TestIntegrationB5B6 覆盖导出上报、统计、历史数量上限、专题可见性及清理后的配额释放。
 func TestIntegrationB5B6(t *testing.T) {
 	a, db := contentTestAPI(t)
 	ctx := context.Background()
@@ -49,6 +53,8 @@ func TestIntegrationB5B6(t *testing.T) {
 	client.expect(404, "POST", "/api/v1/designs/"+design+"/export-check", other, operation.ExportRequest{Version: 1, Format: "png", Scale: 1})
 	client.expect(409, "POST", "/api/v1/designs/"+design+"/export-check", user, operation.ExportRequest{Version: 9, Format: "png", Scale: 1})
 	client.expect(200, "GET", "/api/admin/v1/export-events", admin, nil)
+	client.expect(200, "POST", "/api/v1/designs/"+design+"/export-check", user, operation.ExportRequest{Version: 1, Format: "webp", Scale: 1})
+	client.expect(400, "POST", "/api/v1/designs/"+design+"/export-check", user, operation.ExportRequest{Version: 1, Format: "gif", Scale: 1})
 	stats := client.expect(200, "GET", "/api/admin/v1/statistics", admin, nil)
 	if !strings.Contains(string(stats), `"exports_succeeded":1`) {
 		t.Fatal(string(stats))

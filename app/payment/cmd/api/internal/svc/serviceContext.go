@@ -1,13 +1,13 @@
 package svc
 
 import (
+	"github.com/wechatpay-apiv3/wechatpay-go/core"
+	"github.com/zeromicro/go-zero/zrpc"
+
 	"looklook/app/order/cmd/rpc/order"
 	"looklook/app/payment/cmd/api/internal/config"
 	"looklook/app/payment/cmd/rpc/payment"
 	"looklook/app/usercenter/cmd/rpc/usercenter"
-
-	"github.com/wechatpay-apiv3/wechatpay-go/core"
-	"github.com/zeromicro/go-zero/zrpc"
 )
 
 type ServiceContext struct {
@@ -21,7 +21,6 @@ type ServiceContext struct {
 }
 
 func NewServiceContext(c config.Config) *ServiceContext {
-
 	return &ServiceContext{
 		Config: c,
 

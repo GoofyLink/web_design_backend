@@ -1,13 +1,17 @@
 package transport
 
+// 本文件负责：任务额度与执行租约的并发一致性测试。
+
 import (
 	"context"
-	"looklook/app/design/internal/modules/task"
-	"looklook/app/design/internal/platform"
 	"sync"
 	"testing"
+
+	"looklook/app/design/internal/modules/task"
+	"looklook/app/design/internal/platform"
 )
 
+// TestTaskConcurrentQuotaAndLease 验证并发提交不超额、任务只能被一个 worker 领取，以及租约耗尽后额度被释放。
 func TestTaskConcurrentQuotaAndLease(t *testing.T) {
 	a, db := contentTestAPI(t)
 	ctx := context.Background()

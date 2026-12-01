@@ -7,14 +7,14 @@ package logic
 import (
 	"context"
 
+	"github.com/pkg/errors"
+	"github.com/zeromicro/go-zero/core/logx"
+
 	"looklook/app/usercenter/cmd/rpc/internal/svc"
 	"looklook/app/usercenter/cmd/rpc/usercenter"
 	"looklook/app/usercenter/model"
 	"looklook/pkg/tool"
 	"looklook/pkg/xerr"
-
-	"github.com/pkg/errors"
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 // LoginLogic 保存当前请求上下文、共享依赖和日志能力。
@@ -50,7 +50,6 @@ func NewLoginLogic(ctx context.Context, svcCtx *svc.ServiceContext) *LoginLogic 
 // @return resp *usercenter.LoginResp "成功结果；业务失败时通常为 nil 。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *LoginLogic) Login(in *usercenter.LoginReq) (*usercenter.LoginResp, error) {
-
 	var userId int64
 	var err error
 	// TODO 当前 Login RPC 只实现 system 类型；微信授权通过 API 的另一条业务流程完成。
@@ -90,7 +89,6 @@ func (l *LoginLogic) Login(in *usercenter.LoginReq) (*usercenter.LoginResp, erro
 // @return userId int64 "校验成功的用户主键；失败时为零。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *LoginLogic) loginByMobile(mobile, password string) (int64, error) {
-
 	// TODO 按手机号查询用户；查不到与数据库异常分别返回不同错误。
 	user, err := l.svcCtx.UserModel.FindOneByMobile(l.ctx, mobile)
 	if err != nil && err != model.ErrNotFound {

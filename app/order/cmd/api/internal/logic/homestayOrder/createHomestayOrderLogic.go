@@ -2,16 +2,16 @@ package homestayOrder
 
 import (
 	"context"
-	"looklook/app/travel/cmd/rpc/pb"
-	"looklook/pkg/ctxdata"
+
+	"github.com/pkg/errors"
+	"github.com/zeromicro/go-zero/core/logx"
 
 	"looklook/app/order/cmd/api/internal/svc"
 	"looklook/app/order/cmd/api/internal/types"
 	"looklook/app/order/cmd/rpc/order"
+	"looklook/app/travel/cmd/rpc/pb"
+	"looklook/pkg/ctxdata"
 	"looklook/pkg/xerr"
-
-	"github.com/pkg/errors"
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type CreateHomestayOrderLogic struct {
@@ -30,7 +30,6 @@ func NewCreateHomestayOrderLogic(ctx context.Context, svcCtx *svc.ServiceContext
 
 // create order
 func (l *CreateHomestayOrderLogic) CreateHomestayOrder(req types.CreateHomestayOrderReq) (*types.CreateHomestayOrderResp, error) {
-
 	homestayResp, err := l.svcCtx.TravelRpc.HomestayDetail(l.ctx, &pb.HomestayDetailReq{
 		Id: req.HomestayId,
 	})

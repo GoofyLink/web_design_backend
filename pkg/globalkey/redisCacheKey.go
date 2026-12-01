@@ -1,9 +1,6 @@
 package globalkey
 
-/**
-redis key except "model cache key"  in here,
-but "model cache key" in model
-*/
+// Redis keys outside model cache keys live here; model cache keys live in each model package.
 
-// CacheUserTokenKey /** 用户登陆的token
+// CacheUserTokenKey formats the Redis key for a logged-in user's token.
 const CacheUserTokenKey = "user_token:%d"

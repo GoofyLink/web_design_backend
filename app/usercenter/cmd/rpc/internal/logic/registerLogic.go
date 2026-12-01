@@ -6,9 +6,11 @@ package logic
 
 import (
 	"context"
+
 	"github.com/pkg/errors"
 	"github.com/zeromicro/go-zero/core/logx"
 	"github.com/zeromicro/go-zero/core/stores/sqlx"
+
 	"looklook/app/usercenter/cmd/rpc/internal/svc"
 	"looklook/app/usercenter/cmd/rpc/usercenter"
 	"looklook/app/usercenter/model"
@@ -48,7 +50,6 @@ func NewRegisterLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Register
 // @return resp *usercenter.RegisterResp "成功结果；业务失败时通常为 nil 。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *RegisterLogic) Register(in *usercenter.RegisterReq) (*usercenter.RegisterResp, error) {
-
 	// TODO 先查手机号； ErrNotFound 表示可以继续注册，连接等其他错误不能当作用户不存在。
 	user, err := l.svcCtx.UserModel.FindOneByMobile(l.ctx, in.Mobile)
 	if err != nil && err != model.ErrNotFound {

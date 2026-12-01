@@ -1,11 +1,14 @@
 package canvas
 
+// 本文件负责：画布序列化兼容性、非法文档和图片效果参数的单元测试。
+
 import (
 	"encoding/json"
 	"os"
 	"testing"
 )
 
+// TestFabric6SerializedDocument 验证 Fabric 6 文档可校验并无损往返序列化。
 func TestFabric6SerializedDocument(t *testing.T) {
 	raw, e := os.ReadFile("testdata/fabric-6.7.1.json")
 	if e != nil {
@@ -32,6 +35,8 @@ func TestFabric6SerializedDocument(t *testing.T) {
 		t.Fatal("roundtrip changed document")
 	}
 }
+
+// TestDocumentBoundaries 验证不安全或越界的文档输入被拒绝。
 func TestDocumentBoundaries(t *testing.T) {
 	for _, raw := range []string{`null`, `{"objects":null}`, `{"objects":[null]}`, `{"objects":[{"type":"image","src":"https://example.com"}]}`, `{"objects":[{"type":"rect","fill":{"type":"pattern","source":"x"}}]}`, `{"objects":[{"type":"text","fontFamily":"unknown"}]}`, `{"objects":[{"type":"image","assetId":"1"},{"type":"text","fontAssetId":"1","fontFamily":"asset-font-1"}]}`, `{"objects":[{"type":"rect","clipPath":{"type":"image","assetId":"1","src":"data:image/png;base64,xxx"}}]}`} {
 		c := Content{Width: 100, Height: 100, Engine: "fabric", EngineVersion: "6", SchemaVersion: 1, Document: json.RawMessage(raw)}
@@ -41,6 +46,7 @@ func TestDocumentBoundaries(t *testing.T) {
 	}
 }
 
+// TestImageColorAdjustments 覆盖图片颜色调整滤镜的合法参数与越界输入。
 func TestImageColorAdjustments(t *testing.T) {
 	for _, tc := range []struct {
 		raw   string
@@ -63,6 +69,7 @@ func TestImageColorAdjustments(t *testing.T) {
 	}
 }
 
+// TestShadowEffects 覆盖阴影颜色、偏移和模糊参数的允许范围。
 func TestShadowEffects(t *testing.T) {
 	for _, tc := range []struct {
 		raw   string

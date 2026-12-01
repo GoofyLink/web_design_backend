@@ -1,5 +1,7 @@
 package transport
 
+// 本文件负责：账号会话、RBAC 和模板管理的数据库集成测试及 HTTP 测试辅助。
+
 import (
 	"bytes"
 	"context"
@@ -13,6 +15,7 @@ import (
 	"time"
 
 	"github.com/go-sql-driver/mysql"
+
 	"looklook/app/design/internal/config"
 	"looklook/app/design/internal/modules/catalog"
 	"looklook/app/design/internal/modules/identity"
@@ -20,11 +23,13 @@ import (
 	"looklook/app/design/migrations"
 )
 
+// testClient 封装测试用 HTTP 调用与统一响应断言，不连接真实网络端口。
 type testClient struct {
 	t *testing.T
 	h http.Handler
 }
 
+// call 调用测试处理器，验证 JSON 响应、请求 ID 与 HTTP 状态的一致性。
 func (c testClient) call(method, path, token string, body any, cookie *http.Cookie) (int, json.RawMessage, *httptest.ResponseRecorder) {
 	c.t.Helper()
 	var data []byte
@@ -62,6 +67,8 @@ func (c testClient) call(method, path, token string, body any, cookie *http.Cook
 	}
 	return w.Code, out.Data, w
 }
+
+// expect 请求接口并断言预期状态码，返回 data 供后续业务断言使用。
 func (c testClient) expect(want int, method, path, token string, body any) json.RawMessage {
 	c.t.Helper()
 	status, data, w := c.call(method, path, token, body, nil)
@@ -70,6 +77,8 @@ func (c testClient) expect(want int, method, path, token string, body any) json.
 	}
 	return data
 }
+
+// login 执行测试账号登录，提取访问令牌并确认返回 HttpOnly 刷新 Cookie。
 func (c testClient) login(kind, username, password string) (string, *http.Cookie) {
 	c.t.Helper()
 	base := "/api/v1"
@@ -88,6 +97,8 @@ func (c testClient) login(kind, username, password string) (string, *http.Cookie
 	}
 	return out.AccessToken, cookies[0]
 }
+
+// objectID 从成功响应中提取字符串 ID，缺失时立即终止当前测试。
 func objectID(t *testing.T, data json.RawMessage) string {
 	t.Helper()
 	var v struct {
@@ -98,6 +109,8 @@ func objectID(t *testing.T, data json.RawMessage) string {
 	}
 	return v.ID
 }
+
+// TestIntegrationB1B2 覆盖迁移、初始管理员、认证隔离、模板发布、并发更新及最后管理员保护。
 func TestIntegrationB1B2(t *testing.T) {
 	dsn := os.Getenv("DESIGN_TEST_MYSQL_DSN")
 	if dsn == "" {
@@ -329,6 +342,8 @@ func TestIntegrationB1B2(t *testing.T) {
 	db.QueryRow("SELECT VERSION()").Scan(&version)
 	t.Logf("B1/B2 integration passed on MySQL %s, disposable schema %s", version, name)
 }
+
+// mustID 将测试响应 ID 转为整数；失败时定位到调用测试并终止。
 func mustID(t *testing.T, s string) int64 {
 	t.Helper()
 	id, e := platform.ParseID(s)

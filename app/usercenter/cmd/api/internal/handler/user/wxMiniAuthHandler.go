@@ -7,12 +7,12 @@ package user
 import (
 	"net/http"
 
+	"github.com/zeromicro/go-zero/rest/httpx"
+
 	"looklook/app/usercenter/cmd/api/internal/logic/user"
 	"looklook/app/usercenter/cmd/api/internal/svc"
 	"looklook/app/usercenter/cmd/api/internal/types"
 	"looklook/pkg/result"
-
-	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
 // WxMiniAuthHandler 启动时创建 HTTP 处理函数；函数内的闭包在每次匹配到该路由时执行。

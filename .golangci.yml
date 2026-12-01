@@ -1,0 +1,96 @@
+# Standard golangci-lint configuration aligned with:
+# - Uber Go Style Guide (https://github.com/uber-go/guide)
+# - Effective Go & Go Code Review Comments
+# - go-zero microservices conventions (https://github.com/zeromicro/go-zero)
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+  modules-download-mode: readonly
+
+linters:
+  default: none
+  enable:
+    - bodyclose      # Ensure HTTP response bodies are closed
+    - copyloopvar    # Detect redundant loop variable copies (Go 1.22+)
+    - errcheck       # Check for unchecked errors
+    - errorlint      # Enforce errors.Is / errors.As and %w error wrapping
+    - gocritic       # Style, diagnostic, and performance checks
+    - govet          # Standard go vet analyzers
+    - ineffassign    # Detect unused variable assignments
+    - misspell       # Catch common spelling mistakes in comments/strings
+    - nakedret       # Disallow naked returns in non-trivial functions
+    - revive         # Fast, configurable Go style linter (replaces golint)
+    - staticcheck    # Comprehensive Go static analysis (includes gosimple/stylecheck)
+    - unconvert      # Remove unnecessary type conversions
+    - unused         # Detect unused constants, variables, functions, and types
+
+  settings:
+    govet:
+      enable:
+        - composites
+        - nilness
+        - shadow
+        - unusedwrite
+    nakedret:
+      max-func-lines: 15
+    gocritic:
+      enabled-tags:
+        - diagnostic
+        - style
+        - performance
+      disabled-checks:
+        - hugeParam
+    revive:
+      rules:
+        - name: blank-imports
+        - name: context-as-argument
+        - name: dot-imports
+        - name: error-return
+        - name: error-strings
+        - name: error-naming
+        - name: increment-decrement
+        - name: indent-error-flow
+        - name: range
+        - name: receiver-naming
+        - name: superfluous-else
+        - name: time-naming
+        - name: unexported-return
+        - name: unreachable-code
+        - name: var-declaration
+    staticcheck:
+      checks:
+        - "all"
+        - "-ST1000" # Package comments optional on internal packages
+        - "-ST1003" # Allow go-zero/protobuf naming conventions (Id, Rpc, etc.)
+
+  exclusions:
+    generated: lax
+    paths:
+      - "data/"
+      - "deploy/"
+      - ".*\\.pb\\.go$"
+      - ".*_gen\\.go$"
+    rules:
+      - path: "_test\\.go$"
+        linters:
+          - errcheck
+          - gocritic
+      - path: "internal/config/config\\.go$"
+        text: "structtag"
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    gofmt:
+      simplify: true
+    goimports:
+      local-prefixes:
+        - looklook
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

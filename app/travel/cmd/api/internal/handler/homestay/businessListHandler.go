@@ -3,12 +3,12 @@ package homestay
 import (
 	"net/http"
 
+	"github.com/zeromicro/go-zero/rest/httpx"
+
 	"looklook/app/travel/cmd/api/internal/logic/homestay"
 	"looklook/app/travel/cmd/api/internal/svc"
 	"looklook/app/travel/cmd/api/internal/types"
 	"looklook/pkg/result"
-
-	"github.com/zeromicro/go-zero/rest/httpx"
 )
 
 func BusinessListHandler(ctx *svc.ServiceContext) http.HandlerFunc {

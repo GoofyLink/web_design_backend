@@ -12,17 +12,20 @@ const (
 	KC_RAND_KIND_ALL   = 3 // 数字、大小写字母
 )
 
-// 随机字符串
+// Krand generates a random string of the specified length and character kind.
 func Krand(size int, kind int) string {
-	ikind, kinds, result := kind, [][]int{[]int{10, 48}, []int{26, 97}, []int{26, 65}}, make([]byte, size)
-	is_all := kind > 2 || kind < 0
-	rand.Seed(time.Now().UnixNano())
+	ikind := kind
+	kinds := [][]int{{10, 48}, {26, 97}, {26, 65}}
+	result := make([]byte, size)
+	isAll := kind > 2 || kind < 0
+
+	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
 	for i := 0; i < size; i++ {
-		if is_all { // random ikind
-			ikind = rand.Intn(3)
+		if isAll {
+			ikind = rng.Intn(3)
 		}
 		scope, base := kinds[ikind][0], kinds[ikind][1]
-		result[i] = uint8(base + rand.Intn(scope))
+		result[i] = uint8(base + rng.Intn(scope))
 	}
 	return string(result)
 }

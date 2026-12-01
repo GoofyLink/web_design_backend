@@ -7,15 +7,15 @@ package logic
 import (
 	"context"
 
+	"github.com/jinzhu/copier"
+	"github.com/pkg/errors"
+	"github.com/zeromicro/go-zero/core/logx"
+
 	"looklook/app/usercenter/cmd/rpc/internal/svc"
 	"looklook/app/usercenter/cmd/rpc/pb"
 	"looklook/app/usercenter/cmd/rpc/usercenter"
 	"looklook/app/usercenter/model"
 	"looklook/pkg/xerr"
-
-	"github.com/jinzhu/copier"
-	"github.com/pkg/errors"
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 // GetUserAuthByUserIdLogic 保存当前请求上下文、共享依赖和日志能力。
@@ -48,7 +48,6 @@ func NewGetUserAuthByUserIdLogic(ctx context.Context, svcCtx *svc.ServiceContext
 // @return resp *pb.GetUserAuthyUserIdResp "成功结果；业务失败时通常为 nil 。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *GetUserAuthByUserIdLogic) GetUserAuthByUserId(in *pb.GetUserAuthByUserIdReq) (*pb.GetUserAuthyUserIdResp, error) {
-
 	// TODO 通过 Model 查询单条记录；缓存未命中时由生成的实现读取 MySQL 。
 	userAuth, err := l.svcCtx.UserAuthModel.FindOneByUserIdAuthType(l.ctx, in.UserId, in.AuthType)
 	if err != nil && err != model.ErrNotFound {

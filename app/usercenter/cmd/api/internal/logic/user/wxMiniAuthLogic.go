@@ -8,17 +8,17 @@ import (
 	"context"
 	"fmt"
 
-	"looklook/app/usercenter/cmd/api/internal/svc"
-	"looklook/app/usercenter/cmd/api/internal/types"
-	"looklook/app/usercenter/cmd/rpc/usercenter"
-	usercenterModel "looklook/app/usercenter/model"
-	"looklook/pkg/xerr"
-
 	"github.com/pkg/errors"
 	wechat "github.com/silenceper/wechat/v2"
 	"github.com/silenceper/wechat/v2/cache"
 	miniConfig "github.com/silenceper/wechat/v2/miniprogram/config"
 	"github.com/zeromicro/go-zero/core/logx"
+
+	"looklook/app/usercenter/cmd/api/internal/svc"
+	"looklook/app/usercenter/cmd/api/internal/types"
+	"looklook/app/usercenter/cmd/rpc/usercenter"
+	usercenterModel "looklook/app/usercenter/model"
+	"looklook/pkg/xerr"
 )
 
 var ErrWxMiniAuthFailError = xerr.NewErrMsg("wechat mini auth fail")

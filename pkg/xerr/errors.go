@@ -1,39 +1,39 @@
 package xerr
 
-import (
-	"fmt"
-)
+import "fmt"
 
-/**
-常用通用固定错误
-*/
-
+// CodeError represents a structured business error with code and message.
 type CodeError struct {
 	errCode uint32
 	errMsg  string
 }
 
-//返回给前端的错误码
+// GetErrCode returns the error code exposed to clients.
 func (e *CodeError) GetErrCode() uint32 {
 	return e.errCode
 }
 
-//返回给前端显示端错误信息
+// GetErrMsg returns the error message exposed to clients.
 func (e *CodeError) GetErrMsg() string {
 	return e.errMsg
 }
 
+// Error implements the error interface.
 func (e *CodeError) Error() string {
 	return fmt.Sprintf("ErrCode:%d，ErrMsg:%s", e.errCode, e.errMsg)
 }
 
+// NewErrCodeMsg creates a CodeError with the specified code and message.
 func NewErrCodeMsg(errCode uint32, errMsg string) *CodeError {
 	return &CodeError{errCode: errCode, errMsg: errMsg}
 }
+
+// NewErrCode creates a CodeError with the default message mapped to errCode.
 func NewErrCode(errCode uint32) *CodeError {
 	return &CodeError{errCode: errCode, errMsg: MapErrMsg(errCode)}
 }
 
+// NewErrMsg creates a CodeError with SERVER_COMMON_ERROR and a custom message.
 func NewErrMsg(errMsg string) *CodeError {
 	return &CodeError{errCode: SERVER_COMMON_ERROR, errMsg: errMsg}
 }

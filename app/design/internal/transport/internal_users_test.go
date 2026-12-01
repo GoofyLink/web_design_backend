@@ -1,12 +1,16 @@
 package transport
 
+// 本文件负责：后台开通和维护公司内部用户的接口测试。
+
 import (
 	"context"
-	"golang.org/x/crypto/bcrypt"
 	"strings"
 	"testing"
+
+	"golang.org/x/crypto/bcrypt"
 )
 
+// TestInternalUserProvisioning 验证账号创建、资料更新、密码摘要、重置后会话撤销及审计记录。
 func TestInternalUserProvisioning(t *testing.T) {
 	a, db := contentTestAPI(t)
 	a.Config.AllowPublicRegistration = false

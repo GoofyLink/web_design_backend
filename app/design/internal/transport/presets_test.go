@@ -1,11 +1,15 @@
 package transport
 
+// 本文件负责：后台推荐画布尺寸配置的接口测试。
+
 import (
 	"encoding/json"
-	"looklook/app/design/internal/modules/operation"
 	"testing"
+
+	"looklook/app/design/internal/modules/operation"
 )
 
+// TestCanvasPresets 验证默认尺寸、后台更新、前台启用过滤及配置校验。
 func TestCanvasPresets(t *testing.T) {
 	a, _ := contentTestAPI(t)
 	c := testClient{t, a.Handler()}

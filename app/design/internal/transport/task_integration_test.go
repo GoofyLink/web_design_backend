@@ -1,5 +1,7 @@
 package transport
 
+// 本文件负责：服务商、任务执行、结果权限及失败恢复集成测试。
+
 import (
 	"archive/zip"
 	"bytes"
@@ -8,16 +10,18 @@ import (
 	"encoding/json"
 	"image"
 	"image/png"
-	"looklook/app/design/internal/modules/canvas"
-	"looklook/app/design/internal/modules/task"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
+
+	"looklook/app/design/internal/modules/canvas"
+	"looklook/app/design/internal/modules/task"
 )
 
+// TestIntegrationB8 验证凭据加密、幂等任务、取消与过期租约、重试结算、批量快照和私有结果隔离。
 func TestIntegrationB8(t *testing.T) {
 	a, db := contentTestAPI(t)
 	ctx := context.Background()

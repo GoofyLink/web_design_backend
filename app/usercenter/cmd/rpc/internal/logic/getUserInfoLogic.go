@@ -7,15 +7,15 @@ package logic
 import (
 	"context"
 
+	"github.com/jinzhu/copier"
+	"github.com/pkg/errors"
+	"github.com/zeromicro/go-zero/core/logx"
+
 	"looklook/app/usercenter/cmd/rpc/internal/svc"
 	"looklook/app/usercenter/cmd/rpc/pb"
 	"looklook/app/usercenter/cmd/rpc/usercenter"
 	"looklook/app/usercenter/model"
 	"looklook/pkg/xerr"
-
-	"github.com/jinzhu/copier"
-	"github.com/pkg/errors"
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 var ErrUserNoExistsError = xerr.NewErrMsg("用户不存在")
@@ -50,7 +50,6 @@ func NewGetUserInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUs
 // @return resp *pb.GetUserInfoResp "成功结果；业务失败时通常为 nil 。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *GetUserInfoLogic) GetUserInfo(in *pb.GetUserInfoReq) (*pb.GetUserInfoResp, error) {
-
 	// TODO 通过 Model 查询单条记录；缓存未命中时由生成的实现读取 MySQL 。
 	user, err := l.svcCtx.UserModel.FindOne(l.ctx, in.Id)
 	if err != nil && err != model.ErrNotFound {
@@ -67,5 +66,4 @@ func (l *GetUserInfoLogic) GetUserInfo(in *pb.GetUserInfoReq) (*pb.GetUserInfoRe
 	return &usercenter.GetUserInfoResp{
 		User: &respUser,
 	}, nil
-
 }

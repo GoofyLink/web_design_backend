@@ -1,22 +1,14 @@
 package transport
 
+// 本文件负责：资源与作品生命周期集成测试，以及隔离数据库初始化工具。
+
 import (
 	"bytes"
 	"context"
 	"database/sql"
 	"encoding/json"
-	"github.com/go-sql-driver/mysql"
-	"github.com/golang-jwt/jwt/v4"
-	"golang.org/x/image/font/gofont/goregular"
 	"image"
 	"image/png"
-	"looklook/app/design/internal/config"
-	"looklook/app/design/internal/modules/asset"
-	"looklook/app/design/internal/modules/canvas"
-	"looklook/app/design/internal/modules/catalog"
-	"looklook/app/design/internal/modules/identity"
-	"looklook/app/design/internal/platform"
-	"looklook/app/design/migrations"
 	"mime/multipart"
 	"net/http"
 	"net/http/httptest"
@@ -26,8 +18,21 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/go-sql-driver/mysql"
+	"github.com/golang-jwt/jwt/v4"
+	"golang.org/x/image/font/gofont/goregular"
+
+	"looklook/app/design/internal/config"
+	"looklook/app/design/internal/modules/asset"
+	"looklook/app/design/internal/modules/canvas"
+	"looklook/app/design/internal/modules/catalog"
+	"looklook/app/design/internal/modules/identity"
+	"looklook/app/design/internal/platform"
+	"looklook/app/design/migrations"
 )
 
+// contentTestAPI 创建随机命名的隔离测试库与临时资源目录，测试完成后清理；未配置测试 DSN 时跳过。
 func contentTestAPI(t *testing.T) (*API, *sql.DB) {
 	t.Helper()
 	dsn := os.Getenv("DESIGN_TEST_MYSQL_DSN")
@@ -64,6 +69,8 @@ func contentTestAPI(t *testing.T) (*API, *sql.DB) {
 	}
 	return a, db
 }
+
+// uploadTest 构造 multipart 资源上传并校验响应状态，成功时解析资源元数据。
 func uploadTest(t *testing.T, a *API, token string, admin bool, kind string, data []byte, want int) asset.Asset {
 	t.Helper()
 	var b bytes.Buffer
@@ -94,6 +101,8 @@ func uploadTest(t *testing.T, a *API, token string, admin bool, kind string, dat
 	json.Unmarshal(w.Body.Bytes(), &out)
 	return out.Data
 }
+
+// keyedTest 携带幂等键提交测试请求，并校验预期状态及返回 ID。
 func keyedTest(t *testing.T, h http.Handler, token, path, key string, body any, want int) string {
 	t.Helper()
 	b, e := json.Marshal(body)
@@ -118,6 +127,8 @@ func keyedTest(t *testing.T, h http.Handler, token, path, key string, body any, 
 	json.Unmarshal(w.Body.Bytes(), &out)
 	return objectID(t, out.Data)
 }
+
+// TestIntegrationB3B4 覆盖资源访问、作品幂等创建和并发保存、发布快照隔离、上传补偿与退出后票据失效。
 func TestIntegrationB3B4(t *testing.T) {
 	a, db := contentTestAPI(t)
 	ctx := context.Background()

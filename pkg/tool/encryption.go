@@ -6,7 +6,7 @@ import (
 	"io"
 )
 
-/** 加密方式 **/
+// 加密方式
 
 func Md5ByString(str string) string {
 	m := md5.New()

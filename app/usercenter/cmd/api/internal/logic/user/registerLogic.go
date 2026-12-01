@@ -6,14 +6,15 @@ package user
 
 import (
 	"context"
-	"looklook/app/usercenter/cmd/api/internal/svc"
-	"looklook/app/usercenter/cmd/api/internal/types"
-	"looklook/app/usercenter/cmd/rpc/usercenter"
-	"looklook/app/usercenter/model"
 
 	"github.com/jinzhu/copier"
 	"github.com/pkg/errors"
 	"github.com/zeromicro/go-zero/core/logx"
+
+	"looklook/app/usercenter/cmd/api/internal/svc"
+	"looklook/app/usercenter/cmd/api/internal/types"
+	"looklook/app/usercenter/cmd/rpc/usercenter"
+	"looklook/app/usercenter/model"
 )
 
 // RegisterLogic 保存当前请求上下文、共享依赖和日志能力。
@@ -46,7 +47,6 @@ func NewRegisterLogic(ctx context.Context, svcCtx *svc.ServiceContext) RegisterL
 // @return resp *types.RegisterResp "成功结果；业务失败时通常为 nil 。"
 // @return err error "失败原因；为 nil 表示本方法成功。"
 func (l *RegisterLogic) Register(req types.RegisterReq) (*types.RegisterResp, error) {
-
 	// TODO 将 HTTP 参数转换成 protobuf 请求； system 类型以手机号作为 AuthKey 。
 	// TODO 客户端通过 gRPC 调用 RPC server ，再进入同名 RPC logic ；这里不直接访问数据库。
 	registerResp, err := l.svcCtx.UsercenterRpc.Register(l.ctx, &usercenter.RegisterReq{

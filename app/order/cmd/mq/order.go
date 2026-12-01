@@ -2,11 +2,12 @@ package main
 
 import (
 	"flag"
-	"looklook/app/order/cmd/mq/internal/config"
-	"looklook/app/order/cmd/mq/internal/listen"
 
 	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/service"
+
+	"looklook/app/order/cmd/mq/internal/config"
+	"looklook/app/order/cmd/mq/internal/listen"
 )
 
 var configFile = flag.String("f", "etc/order.yaml", "Specify the config file")
@@ -30,5 +31,4 @@ func main() {
 	}
 
 	serviceGroup.Start()
-
 }

@@ -7,7 +7,11 @@ package main
 import (
 	"flag"
 	"fmt"
+
+	"github.com/zeromicro/go-zero/core/conf"
 	"github.com/zeromicro/go-zero/core/service"
+	"github.com/zeromicro/go-zero/zrpc"
+	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 
 	"looklook/app/usercenter/cmd/rpc/internal/config"
@@ -15,10 +19,6 @@ import (
 	"looklook/app/usercenter/cmd/rpc/internal/svc"
 	"looklook/app/usercenter/cmd/rpc/pb"
 	"looklook/pkg/interceptor/rpcserver"
-
-	"github.com/zeromicro/go-zero/core/conf"
-	"github.com/zeromicro/go-zero/zrpc"
-	"google.golang.org/grpc"
 )
 
 // TODO 读取 -f 指定的配置文件；相对路径以启动命令所在目录为准。

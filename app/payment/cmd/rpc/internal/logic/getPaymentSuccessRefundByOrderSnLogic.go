@@ -2,14 +2,15 @@ package logic
 
 import (
 	"context"
-	"looklook/app/payment/cmd/rpc/internal/svc"
-	"looklook/app/payment/cmd/rpc/pb"
-	"looklook/app/payment/model"
-	"looklook/pkg/xerr"
 
 	"github.com/jinzhu/copier"
 	"github.com/pkg/errors"
 	"github.com/zeromicro/go-zero/core/logx"
+
+	"looklook/app/payment/cmd/rpc/internal/svc"
+	"looklook/app/payment/cmd/rpc/pb"
+	"looklook/app/payment/model"
+	"looklook/pkg/xerr"
 )
 
 type GetPaymentSuccessRefundByOrderSnLogic struct {
@@ -27,7 +28,6 @@ func NewGetPaymentSuccessRefundByOrderSnLogic(ctx context.Context, svcCtx *svc.S
 }
 
 func (l *GetPaymentSuccessRefundByOrderSnLogic) GetPaymentSuccessRefundByOrderSn(in *pb.GetPaymentSuccessRefundByOrderSnReq) (*pb.GetPaymentSuccessRefundByOrderSnResp, error) {
-
 	whereBuilder := l.svcCtx.ThirdPaymentModel.SelectBuilder().Where(
 		"order_sn = ? and (trade_state = ? or trade_state = ? )",
 		in.OrderSn, model.ThirdPaymentPayTradeStateSuccess, model.ThirdPaymentPayTradeStateRefund,

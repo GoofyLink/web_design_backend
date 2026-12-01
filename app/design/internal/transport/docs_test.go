@@ -1,13 +1,17 @@
 package transport
 
+// 本文件负责：内嵌接口目录及 OpenAPI 路由覆盖测试。
+
 import (
 	"encoding/json"
-	"looklook/app/design/internal/config"
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"looklook/app/design/internal/config"
 )
 
+// TestEmbeddedDocs 检查接口目录、搜索过滤、根路径跳转与 OpenAPI 的接口数量及方法限制。
 func TestEmbeddedDocs(t *testing.T) {
 	a := New(config.Config{}, nil, nil)
 	h := a.Handler()

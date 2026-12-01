@@ -2,15 +2,16 @@ package homestay
 
 import (
 	"context"
+
+	"github.com/jinzhu/copier"
+	"github.com/pkg/errors"
+	"github.com/zeromicro/go-zero/core/logx"
+
 	"looklook/app/travel/cmd/api/internal/svc"
 	"looklook/app/travel/cmd/api/internal/types"
 	"looklook/app/travel/cmd/rpc/travel"
 	"looklook/pkg/tool"
 	"looklook/pkg/xerr"
-
-	"github.com/jinzhu/copier"
-	"github.com/pkg/errors"
-	"github.com/zeromicro/go-zero/core/logx"
 )
 
 type HomestayDetailLogic struct {
@@ -28,7 +29,6 @@ func NewHomestayDetailLogic(ctx context.Context, svcCtx *svc.ServiceContext) Hom
 }
 
 func (l *HomestayDetailLogic) HomestayDetail(req types.HomestayDetailReq) (*types.HomestayDetailResp, error) {
-
 	homestayResp, err := l.svcCtx.TravelRpc.HomestayDetail(l.ctx, &travel.HomestayDetailReq{
 		Id: req.Id,
 	})

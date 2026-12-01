@@ -1,66 +1,81 @@
 package asset
 
+// 本文件负责：清理已删除资源文件和超过保护期的孤立文件。
+
 import (
 	"context"
 	"database/sql"
-	"looklook/app/design/internal/platform"
+	"errors"
 	"os"
 	"path/filepath"
 	"time"
+
+	"looklook/app/design/internal/platform"
 )
 
-// Reclaim only known tombstones or old orphaned files, never a referenced file.
+// Cleanup 每轮最多回收 100 个文件；仅删除已标记删除的资源或超过 24 小时的孤立、临时文件。
 func (s *Service) Cleanup(ctx context.Context) (int, error) {
 	count := 0
-	err := platform.Tx(ctx, s.DB, func(t *sql.Tx) error {
-		if e := platform.LockContent(ctx, t); e != nil {
-			return e
+	err := platform.Tx(ctx, s.DB, func(tx *sql.Tx) error {
+		if err := platform.LockContent(ctx, tx); err != nil {
+			return err
 		}
+
 		for _, dir := range []string{"files", "tmp"} {
 			folder := filepath.Join(s.Root, dir)
-			f, e := os.Open(folder)
-			if os.IsNotExist(e) {
+			f, err := os.Open(folder)
+			if os.IsNotExist(err) {
 				continue
 			}
-			if e != nil {
-				return e
+			if err != nil {
+				return err
 			}
-			entries, e := f.ReadDir(-1)
-			f.Close()
-			if e != nil {
-				return e
+
+			entries, err := f.ReadDir(-1)
+			_ = f.Close()
+			if err != nil {
+				return err
 			}
+
 			for _, entry := range entries {
 				if count >= 100 {
 					return nil
 				}
-				if e = ctx.Err(); e != nil {
-					return e
+				if err = ctx.Err(); err != nil {
+					return err
 				}
 				if !entry.Type().IsRegular() {
 					continue
 				}
-				info, e := entry.Info()
-				if e != nil {
-					return e
+
+				info, err := entry.Info()
+				if err != nil {
+					return err
 				}
+
 				remove := false
 				if dir == "files" {
-					if _, err := s.filePath(entry.Name()); err != nil {
+					if _, pathErr := s.filePath(entry.Name()); pathErr != nil {
 						continue
 					}
 					var status string
-					e = t.QueryRowContext(ctx, `SELECT status FROM design_assets WHERE storage_key=?`, entry.Name()).Scan(&status)
-					if e != nil && e != sql.ErrNoRows {
-						return e
+					err = tx.QueryRowContext(
+						ctx,
+						`SELECT status FROM design_assets WHERE storage_key=?`,
+						entry.Name(),
+					).Scan(&status)
+					if err != nil && !errors.Is(err, sql.ErrNoRows) {
+						return err
 					}
-					remove = status == "deleted" || (e == sql.ErrNoRows && info.ModTime().Before(time.Now().Add(-24*time.Hour)))
+					remove = status == "deleted" ||
+						(errors.Is(err, sql.ErrNoRows) && info.ModTime().Before(time.Now().Add(-24*time.Hour)))
 				} else {
 					remove = info.ModTime().Before(time.Now().Add(-24 * time.Hour))
 				}
+
 				if remove {
-					if e = os.Remove(filepath.Join(folder, entry.Name())); e != nil && !os.IsNotExist(e) {
-						return e
+					if err = os.Remove(filepath.Join(folder, entry.Name())); err != nil && !os.IsNotExist(err) {
+						return err
 					}
 					count++
 				}

@@ -1,19 +1,23 @@
 package transport
 
+// 本文件负责：跨资源和作品事务的一致性及容量边界测试。
+
 import (
 	"bytes"
 	"context"
 	"encoding/json"
 	"image"
 	"image/jpeg"
-	"looklook/app/design/internal/modules/canvas"
-	"looklook/app/design/internal/modules/catalog"
-	"looklook/app/design/internal/platform"
 	"os"
 	"sync"
 	"testing"
+
+	"looklook/app/design/internal/modules/canvas"
+	"looklook/app/design/internal/modules/catalog"
+	"looklook/app/design/internal/platform"
 )
 
+// TestContentTransactionRollback 验证并发上传不超额、失败保存回滚、私有资源不能进入公开模板及重新建服务后的持久化。
 func TestContentTransactionRollback(t *testing.T) {
 	a, db := contentTestAPI(t)
 	ctx := context.Background()
