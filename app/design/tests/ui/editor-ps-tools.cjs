@@ -42,8 +42,10 @@ async function api(path, body, token) {
     await expect(page).toHaveURL(/account$/);
     await expect(page.getByRole('button', { name: '保存资料' })).toBeVisible();
 
-    await page.goto(base + '/tools/edit');
-    const open = page.getByRole('button', { name: '进入图片编辑器', exact: true });
+    // 多图层编辑从创建设计的导入图片进入；单图工具现在进入独立 /photo 工作台。
+    await page.goto(base + '/tools/create');
+    await page.getByRole('button', { name: '导入图片', exact: true }).click();
+    const open = page.getByRole('button', { name: '导入并创建', exact: true });
     await expect(open).toBeDisabled();
 
     const png = await page.evaluate(() => {
